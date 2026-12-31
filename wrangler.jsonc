@@ -1,0 +1,18 @@
+{
+  "name": "workspace",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "workspace.danielhatakeyama.com", "custom_domain": true }],
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  // Every request goes through the login check, pages included.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "workspace", "migrations_dir": "migrations" }],
+  // The image files. Created by itself on the first deploy.
+  "kv_namespaces": [{ "binding": "IMAGES" }],
+  "vars": {
+    // Cloudflare Access: the team, and the id of its "Private subdomains" app.
+    "ACCESS_TEAM": "https://danielhatakeyama.cloudflareaccess.com",
+    "ACCESS_AUD": "83463483672877b5445ef9b6724203d42e97c8b9eb1356b8bfed494b847b36a3"
+  }
+}
