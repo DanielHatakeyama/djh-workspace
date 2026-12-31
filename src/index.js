@@ -12,7 +12,7 @@ export default {
     if (api !== 'api') {
       const page = await env.ASSETS.fetch(req), res = new Response(page.body, page);
       res.headers.set('Cache-Control', 'private, no-cache');
-      res.headers.set('Content-Security-Policy', "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'");
+      res.headers.set('Content-Security-Policy', "default-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'");
       return res;
     }
     // Only this page may change things.
